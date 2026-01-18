@@ -10,7 +10,7 @@ import { frontSleepAnimation } from '../animations/front-sleep-animation.js';
 import { moveAnimation } from '../animations/move-animation.js';
 import { IdleFace } from '../core/idle-face.class.js';
 import { Directions } from '../core/directions.class.js';
-import { sendPlayerUpdate, fetchGameState } from '../../src/api/game-api.js';
+import { sendMoveIntent } from '../../network/game-network.js'
 
 /**
  * @TODO O input não deveria vir de main e sim de um lugar mais especifico para ele assim como animations tem seu proprio lugar
@@ -27,9 +27,9 @@ export class Player {
 	}
 
 	updatePosition(x, z, facing) {
-		console.log(x);
-		console.log(z);
-		console.log(facing);
+		this.player.position.x = x;
+		this.player.position.z = z;
+		this.updateFacing(facing)
 	}
 
 	loadScene() {
@@ -56,56 +56,28 @@ export class Player {
 		}
 	}
 
-	async syncFromServer() {
-		const state = await fetchGameState();
-		if (!state) return;
-
-		this.player.position.x = state.player.x;
-		this.player.position.z = state.player.z;
-		this.updateFacing(state.player.facing);
-	}
-
 	updatePlayer(delta) {
 		this.moving = false;
-		console.log(this.facing);
 
 		input.isDown(() => {
-			this.player.position.z += PLAYER_SPEED;
-			this.updateFacing(Directions.FRONT);
-			sendPlayerUpdate(this);
+			sendMoveIntent(0, 1, Directions.FRONT);
 			this.moving = true;
 		});
 
 		input.isUp(() => {
-			this.player.position.z -= PLAYER_SPEED;
-			this.updateFacing(Directions.BACK);
-			sendPlayerUpdate(this);
+			sendMoveIntent(0, -1, Directions.BACK);
 			this.moving = true;
 		});
 
 		input.isLeft(() => {
-			this.player.position.x -= PLAYER_SPEED;
-			this.updateFacing(Directions.LEFT);
-			sendPlayerUpdate(this);
+			sendMoveIntent(-1, 0, Directions.LEFT);
 			this.moving = true;
 		});
 
 		input.isRight(() => {
-			this.player.position.x += PLAYER_SPEED;
-			this.updateFacing(Directions.RIGHT);
-			sendPlayerUpdate(this);
+			sendMoveIntent(1, 0, Directions.RIGHT);
 			this.moving = true;
 		});
-
-		const limit = HALF_MAP - HALF_PLAYER;
-		this.player.position.x = Math.max(
-			-MAP_LIMIT,
-			Math.min(MAP_LIMIT, this.player.position.x),
-		);
-		this.player.position.z = Math.max(
-			-MAP_LIMIT,
-			Math.min(MAP_LIMIT, this.player.position.z),
-		);
 
 		moveAnimation.update(delta, this);
 		frontSleepAnimation.update(delta, this);
