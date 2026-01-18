@@ -13,11 +13,11 @@ export class Camera {
   }
 
   updateCamera(player) {
-    this.camera.position.x = player.getPosition().x;
-    this.camera.position.z = player.getPosition().z + 10;
+    this.camera.position.x = player.model.visualPosition.x;
+    this.camera.position.z = player.model.visualPosition.z + 10;
     this.camera.position.y = 15;
 
-    this.camera.lookAt(player.getPosition().x, 0, player.getPosition().z);
+    this.camera.lookAt(player.model.visualPosition.x, 0, player.model.visualPosition.z);
   }
 
   getCamera() {

@@ -1,11 +1,5 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.158/build/three.module.js';
 import { scene } from '../core/scene.js';
-import {
-	MAP_LIMIT,
-	HALF_MAP,
-	HALF_PLAYER,
-	PLAYER_SPEED,
-} from '../systems/const.js';
 import { frontSleepAnimation } from '../animations/front-sleep-animation.js';
 import { moveAnimation } from '../animations/move-animation.js';
 import { IdleFace } from '../core/idle-face.class.js';
@@ -34,8 +28,8 @@ export class Player {
 	}
 
 	applyState(player) {
-		this.player.position.x = player.x;
-		this.player.position.z = player.z;
+		this.player.position.x = player.position.x;
+		this.player.position.z = player.position.z;
 		this.updateFacing(player.facing);
 	}
 
