@@ -33,7 +33,7 @@ export class SleepAnimation extends IAnimation {
     }
   }
 
-  reset({}) {
+  reset({ player }) {
     this.index = 0;
     this.timer = 0;
     this.idleTimer = 0;

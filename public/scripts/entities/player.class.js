@@ -12,9 +12,10 @@ import { IdleFace } from '../core/idle-face.class.js';
 import { Directions } from '../../constants/Directions.js';
 
 export class Player {
-	constructor() {
+	constructor(movementSystem) {
+		this.movementSystem = movementSystem;
 		this.facing = Directions.FRONT;
-		this.moving = false;
+		this.moving = this.movementSystem.isPlayerMoving();
 
 		IdleFace.inicializar();
 		this.loadScene();
@@ -33,7 +34,6 @@ export class Player {
 	}
 
 	applyState(player) {
-		console.log(player);
 		this.player.position.x = player.x;
 		this.player.position.z = player.z;
 		this.updateFacing(player.facing);
@@ -51,7 +51,8 @@ export class Player {
 		}
 	}
 
-	updatePlayer(delta) {
+	updateAnimations(delta) {
+		this.moving = this.movementSystem.isPlayerMoving();
 		moveAnimation.update(delta, this);
 		frontSleepAnimation.update(delta, this);
 	}

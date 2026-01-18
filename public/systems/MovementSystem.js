@@ -7,6 +7,8 @@ export class MovementSystem {
 
 		this.timer = 0;
 		this.NETWORK_TICK = 0.1;
+
+		this.isMoving = false;
 	}
 
 	update(delta) {
@@ -33,11 +35,16 @@ export class MovementSystem {
 			facing = Directions.RIGHT;
 		}
 
+		this.isMoving = dx !== 0 || dz !== 0;
+
 		if (dx !== 0 || dz !== 0) {
-			console.log(input);
 			this.network.sendMove(dx, dz, facing);
 		}
 
 		this.timer = 0;
+	}
+
+	isPlayerMoving() {
+		return this.isMoving;
 	}
 }
