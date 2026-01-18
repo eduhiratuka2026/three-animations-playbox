@@ -1,4 +1,4 @@
-import { AnimationSystem } from "../systems/AnimationSystem.class.js";
+import { AnimationSystem } from "../systems/AnimationSystem.js";
 import { SleepAnimation } from "./class/SleepAnimation.class.js";
 
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.158/build/three.module.js";

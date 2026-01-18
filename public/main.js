@@ -2,15 +2,21 @@ import { Camera } from './scripts/core/camera.class.js';
 import { Renderer } from './scripts/core/renderer.class.js';
 import { Tiles } from './scripts/entities/tiles.class.js';
 import { Player } from './scripts/entities/player.class.js';
-import { Input } from './scripts/core/input.class.js';
 import { startLoop } from './scripts/core/loop.js';
 import {
 	ASSETS_TILE_GRASS,
 	ASSETS_TILE_SAND,
 } from './scripts/systems/const.js';
-import { socket } from './network/socket.js';
+import { socket } from './scripts/network/socket.js';
 
-export const input = new Input();
+import { InputController } from './input/InputController.js';
+import { NetworkController } from './network/NetworkController.js';
+import { MovementSystem } from './systems/MovementSystem.js';
+
+const input = new InputController();
+const network = new NetworkController(socket);
+const movementSystem = new MovementSystem(input, network);
+
 
 const tiles = new Tiles({
 	grass: ASSETS_TILE_GRASS,
@@ -19,12 +25,13 @@ const tiles = new Tiles({
 const player = new Player();
 const camera = new Camera();
 const renderer = new Renderer();
-
-
-socket.on('game:state', (state) => player.updatePosition(state.player.x, state.player.z, state.player.facing));
+network.onGameState((state) => {
+	player.applyState(state.player);
+});
 
 startLoop((delta) => {
 	player.updatePlayer(delta);
+	movementSystem.update(delta);
 	camera.updateCamera(player);
 	renderer.renderizar(camera);
 });

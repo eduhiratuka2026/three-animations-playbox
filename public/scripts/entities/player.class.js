@@ -9,13 +9,7 @@ import {
 import { frontSleepAnimation } from '../animations/front-sleep-animation.js';
 import { moveAnimation } from '../animations/move-animation.js';
 import { IdleFace } from '../core/idle-face.class.js';
-import { Directions } from '../core/directions.class.js';
-import { sendMoveIntent } from '../../network/game-network.js'
-
-/**
- * @TODO O input não deveria vir de main e sim de um lugar mais especifico para ele assim como animations tem seu proprio lugar
- */
-import { input } from '../../main.js';
+import { Directions } from '../../constants/Directions.js';
 
 export class Player {
 	constructor() {
@@ -24,12 +18,6 @@ export class Player {
 
 		IdleFace.inicializar();
 		this.loadScene();
-	}
-
-	updatePosition(x, z, facing) {
-		this.player.position.x = x;
-		this.player.position.z = z;
-		this.updateFacing(facing)
 	}
 
 	loadScene() {
@@ -42,6 +30,13 @@ export class Player {
 		this.player.scale.set(2, 3, 1);
 		this.player.position.set(0, 0.75, 0);
 		scene.add(this.player);
+	}
+
+	applyState(player) {
+		console.log(player);
+		this.player.position.x = player.x;
+		this.player.position.z = player.z;
+		this.updateFacing(player.facing);
 	}
 
 	getPosition() {
@@ -57,28 +52,6 @@ export class Player {
 	}
 
 	updatePlayer(delta) {
-		this.moving = false;
-
-		input.isDown(() => {
-			sendMoveIntent(0, 1, Directions.FRONT);
-			this.moving = true;
-		});
-
-		input.isUp(() => {
-			sendMoveIntent(0, -1, Directions.BACK);
-			this.moving = true;
-		});
-
-		input.isLeft(() => {
-			sendMoveIntent(-1, 0, Directions.LEFT);
-			this.moving = true;
-		});
-
-		input.isRight(() => {
-			sendMoveIntent(1, 0, Directions.RIGHT);
-			this.moving = true;
-		});
-
 		moveAnimation.update(delta, this);
 		frontSleepAnimation.update(delta, this);
 	}

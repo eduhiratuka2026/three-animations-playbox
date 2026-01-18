@@ -1,6 +1,6 @@
-import { AnimationSystem } from "../systems/AnimationSystem.class.js";
+import { AnimationSystem } from "../systems/AnimationSystem.js";
 import { WalkAnimation } from "./class/WalkAnimation.class.js";
-import { Directions } from "../core/directions.class.js";
+import { Directions } from "../../constants/Directions.js";
 
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.158/build/three.module.js";
 const loader = new THREE.TextureLoader();

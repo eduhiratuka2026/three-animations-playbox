@@ -1,4 +1,4 @@
-import { Directions } from "./directions.class.js";
+import { Directions } from "../../constants/Directions.js";
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.158/build/three.module.js";
 
 export class IdleFace {
